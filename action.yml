@@ -1,0 +1,61 @@
+name: Beacon AI Agent Firewall
+description: Offline deterministic Rust firewall for AI agents and MCP servers. Scans tool calls and prompt-injection payloads in CI with zero external dependencies.
+author: Beacon Firewall
+branding:
+  icon: shield
+  color: orange
+
+inputs:
+  input-file:
+    description: Path to a JSONL file of agent tool calls, relative to the repository root. One action per line, the same format as beacon-core check-jsonl. When set, the Action scans this file.
+    required: false
+    default: ''
+  command:
+    description: beacon-core command to run when no input-file is set. One of version, --help, demo or check-jsonl. Defaults to version.
+    required: false
+    default: ''
+  mode:
+    description: Policy mode for the scan. One of strict, balanced or relaxed. Leave empty for the Beacon default (balanced).
+    required: false
+    default: ''
+  args:
+    description: Extra beacon-core arguments, separated by spaces. For example --unattended or --audit-log beacon-audit.log.
+    required: false
+    default: ''
+  fail-on-hold:
+    description: Fail the step when Beacon holds or blocks an action. Set to false to keep going and read the result output instead.
+    required: false
+    default: 'true'
+  image:
+    description: Container image that provides beacon-core.
+    required: false
+    default: ghcr.io/thefrostdev/beacon:latest
+
+outputs:
+  exit-code:
+    description: Exit code from beacon-core. 0 means every action was allowed or flagged, 2 means one or more actions were held or blocked, 1 means an error.
+    value: ${{ steps.beacon.outputs.exit-code }}
+  result:
+    description: Short result of the run. allowed, held, error, or ok for commands that do not scan.
+    value: ${{ steps.beacon.outputs.result }}
+  held-count:
+    description: Number of scanned actions that Beacon held or blocked.
+    value: ${{ steps.beacon.outputs.held-count }}
+  report-file:
+    description: Path to the file with the full beacon-core output, one JSON verdict per line for scans.
+    value: ${{ steps.beacon.outputs.report-file }}
+
+runs:
+  using: composite
+  steps:
+    - name: Run Beacon Firewall
+      id: beacon
+      shell: bash
+      env:
+        BEACON_INPUT_FILE: ${{ inputs.input-file }}
+        BEACON_COMMAND: ${{ inputs.command }}
+        BEACON_MODE: ${{ inputs.mode }}
+        BEACON_ARGS: ${{ inputs.args }}
+        BEACON_FAIL_ON_HOLD: ${{ inputs.fail-on-hold }}
+        BEACON_IMAGE: ${{ inputs.image }}
+      run: bash "$GITHUB_ACTION_PATH/.github/actions/beacon-action.sh"

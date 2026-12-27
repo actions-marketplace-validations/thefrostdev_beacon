@@ -189,6 +189,20 @@ beacon-core verify-audit beacon-audit.log
 beacon-core stream --mode balanced
 ```
 
+### GitHub Action
+
+Scan agent tool calls in CI with the [Beacon AI Agent Firewall](action.yml) Action:
+
+```yaml
+- uses: actions/checkout@v4
+- uses: thefrostdev/beacon@main
+  with:
+    input-file: actions.jsonl
+    mode: balanced
+```
+
+The step fails when Beacon holds or blocks an action. It sets the outputs `result` (`allowed` or `held`), `exit-code` and `held-count`. Needs a Linux runner with Docker.
+
 Each input line describes one agent action. Each output line is a verdict (`ALLOW`, `FLAG`, `HOLD` or `BLOCK`) with a reason.
 
 **Coding agents:** setup guides for [Claude Code](https://beaconfirewall.com/guides/claude-code), [Cursor](https://beaconfirewall.com/guides/cursor), [Codex](https://beaconfirewall.com/guides/codex), [Gemini CLI](https://beaconfirewall.com/guides/gemini-cli), [Goose](https://beaconfirewall.com/guides/goose) and [Qwen Code](https://beaconfirewall.com/guides/qwen-code) add a small hook that calls `beacon-core`.

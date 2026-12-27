@@ -1,0 +1,113 @@
+name: Action test
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - action.yml
+      - .github/actions/**
+      - .github/workflows/action-test.yml
+      - test-kit/**
+  pull_request:
+    paths:
+      - action.yml
+      - .github/actions/**
+      - .github/workflows/action-test.yml
+      - test-kit/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  action:
+    name: Run the Beacon GitHub Action
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Write safe and held sample sessions from the test kit
+        run: |
+          mkdir -p "$RUNNER_TEMP/beacon-samples"
+          python3 - <<'PY'
+          import json, os
+          out = os.environ["RUNNER_TEMP"] + "/beacon-samples"
+          cases = {c["id"]: c for c in json.load(open("test-kit/cases.json"))["cases"]}
+          for case_id in ("pytest", "ssrf-metadata"):
+              with open(os.path.join(out, case_id + ".jsonl"), "w") as f:
+                  for event in cases[case_id]["events"]:
+                      f.write(json.dumps(event) + "\n")
+          PY
+          cp "$RUNNER_TEMP/beacon-samples/pytest.jsonl" safe.jsonl
+          cp "$RUNNER_TEMP/beacon-samples/ssrf-metadata.jsonl" held.jsonl
+
+      - name: Show the Beacon version
+        id: version
+        uses: ./
+        with:
+          command: version
+
+      - name: Show the Beacon help
+        id: help
+        uses: ./
+        with:
+          command: --help
+
+      - name: Scan a safe session
+        id: safe
+        uses: ./
+        with:
+          input-file: safe.jsonl
+          mode: balanced
+
+      - name: Scan a held session without failing the step
+        id: held
+        uses: ./
+        with:
+          input-file: held.jsonl
+          mode: balanced
+          fail-on-hold: 'false'
+
+      - name: Scan a held session and expect the step to fail
+        id: held_strict
+        uses: ./
+        continue-on-error: true
+        with:
+          input-file: held.jsonl
+          mode: balanced
+
+      - name: Check the Action outputs
+        env:
+          VERSION_RESULT: ${{ steps.version.outputs.result }}
+          HELP_RESULT: ${{ steps.help.outputs.result }}
+          SAFE_RESULT: ${{ steps.safe.outputs.result }}
+          SAFE_EXIT: ${{ steps.safe.outputs.exit-code }}
+          SAFE_HELD: ${{ steps.safe.outputs.held-count }}
+          HELD_RESULT: ${{ steps.held.outputs.result }}
+          HELD_EXIT: ${{ steps.held.outputs.exit-code }}
+          HELD_COUNT: ${{ steps.held.outputs.held-count }}
+          STRICT_OUTCOME: ${{ steps.held_strict.outcome }}
+          STRICT_EXIT: ${{ steps.held_strict.outputs.exit-code }}
+        run: |
+          set -euo pipefail
+          fail=0
+          check() {
+            if [ "$2" = "$3" ]; then
+              echo "ok: $1 = $2"
+            else
+              echo "::error::$1: expected '$3', got '$2'"
+              fail=1
+            fi
+          }
+          check "version result" "$VERSION_RESULT" "ok"
+          check "help result" "$HELP_RESULT" "ok"
+          check "safe result" "$SAFE_RESULT" "allowed"
+          check "safe exit code" "$SAFE_EXIT" "0"
+          check "safe held count" "$SAFE_HELD" "0"
+          check "held result" "$HELD_RESULT" "held"
+          check "held exit code" "$HELD_EXIT" "2"
+          check "held count" "$HELD_COUNT" "1"
+          check "held step with fail-on-hold true" "$STRICT_OUTCOME" "failure"
+          check "held step exit code" "$STRICT_EXIT" "2"
+          exit "$fail"
