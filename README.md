@@ -1,7 +1,7 @@
 <p align="center">
   <a href="https://github.com/thefrostdev/beacon/releases/latest"><img src="https://img.shields.io/github/v/release/thefrostdev/beacon?style=flat-square&label=release&color=FF4D00" alt="Latest release" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Beacon%20Firewall%20License-111111?style=flat-square" alt="License: Beacon Firewall License" /></a>
-  <img src="https://img.shields.io/badge/platforms-Windows%20%7C%20Linux-111111?style=flat-square" alt="Platforms: Windows and Linux" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-FF4D00?style=flat-square" alt="License: AGPL-3.0" /></a>
+  <img src="https://img.shields.io/badge/platforms-Windows%20%7C%20Linux%20%7C%20macOS-111111?style=flat-square" alt="Platforms: Windows, Linux and macOS" />
   <img src="https://img.shields.io/badge/network-100%25%20offline-FF4D00?style=flat-square" alt="100% offline" />
 </p>
 
@@ -41,6 +41,21 @@ irm https://raw.githubusercontent.com/thefrostdev/beacon/main/install.ps1 | iex
 
 The installer always picks the latest release, checks the SHA-256 checksum, and puts `beacon-core` and `beacon-app` in `~/.local/bin` on Linux or `%LOCALAPPDATA%\Beacon` on Windows. Then run `beacon-core demo`.
 
+### Build from source (Linux, macOS, Windows)
+
+Beacon Firewall is **100% open source (AGPL-3.0)** and written in pure Rust with zero external crate dependencies. Linux, macOS, and Windows users can all audit the code and compile directly from source:
+
+```bash
+git clone https://github.com/thefrostdev/beacon.git && cd beacon
+cargo build --release
+```
+
+Binaries are written to `target/release/beacon-core` and `target/release/beacon-app`. Run the full engine test suite (241 tests) with:
+
+```bash
+cargo test
+```
+
 ## Beacon vs cloud guardrails vs local model guards
 
 | | **Beacon Firewall** | Cloud guardrail APIs | Local model guards |
@@ -78,7 +93,7 @@ Beacon Firewall is **top 3 of 34 on AgentDojo (self-tested)**: 0/949 attacks thr
 
 <p align="center">Free for individuals.</p>
 
-<p align="center">Windows and Linux. macOS in development.</p>
+<p align="center">100% Open Source (AGPL-3.0). Prebuilt for Windows and Linux. Build from source on Linux, macOS, and Windows.</p>
 
 <p align="center">Enjoy 🧡</p>
 
@@ -115,7 +130,7 @@ Beacon Firewall is **top 3 of 34 on AgentDojo (self-tested)**: 0/949 attacks thr
 
 > **Where Beacon fits:** Microsoft Agent Governance Toolkit and Meta LlamaFirewall are developer libraries for people **building** agents. **Beacon Firewall** is the sub-millisecond local firewall for people **using** them, stopping dangerous agent actions that prompt/text scanners can't see (protecting VS Code and local MCP desktop clients, with optional phone approval).
 >
-> **Platforms:** Linux and Windows ready. macOS coming next.
+> **Platforms:** Prebuilt binaries for Linux and Windows. macOS, Linux, and Windows all compile directly from source with `cargo build --release`.
 
 <p align="center">
   <a href="docs/what-beacon-doesnt-catch.md"><b>What Beacon Doesn't Catch</b></a> •
@@ -141,7 +156,7 @@ On Windows, use `.\run-tests.ps1 --binary C:\path\to\beacon-core.exe`. Add your 
 
 ## Community Integrations & Contributing
 
-[`integrations/`](integrations/) has MIT-licensed hook and config templates for Claude Code, Cursor and Codex, plus a generic MCP wrapper. The compiled engine stays closed. These folders are the open part you can fork and change.
+The full Rust engine (`engine/`), desktop app UI (`ui/`), and MCP registry (`registry/`) are open source under **AGPL-3.0**. [`integrations/`](integrations/) and [`test-kit/`](test-kit/) are **MIT-licensed** hook and config templates for Claude Code, Cursor and Codex, plus a generic MCP wrapper.
 
 See [`CONTRIBUTING.md`](CONTRIBUTING.md) to add an agent hook, an MCP config, an attack test case, or a false-positive report.
 
@@ -164,10 +179,11 @@ See [`CONTRIBUTING.md`](CONTRIBUTING.md) to add an agent hook, an MCP config, an
 
 ## Fork and customize
 
-The Beacon engine is closed, but two folders are MIT licensed and yours to change:
+Beacon is **100% open source**:
 
-- [`integrations/`](integrations/): hook and config templates for coding agents, plus a generic MCP wrapper.
-- [`test-kit/`](test-kit/): a runnable set of safe synthetic attack cases. Add your own in [`test-kit/cases.json`](test-kit/cases.json).
+- [`engine/`](engine/) and [`ui/`](ui/): the full Rust firewall engine, AI Kill Switch, and desktop app (AGPL-3.0).
+- [`integrations/`](integrations/): MIT-licensed hook and config templates for coding agents, plus a generic MCP wrapper.
+- [`test-kit/`](test-kit/): MIT-licensed runnable set of safe synthetic attack cases. Add your own in [`test-kit/cases.json`](test-kit/cases.json).
 
 Start in 60 seconds:
 
@@ -259,7 +275,7 @@ Self-tested on **AgentDojo v1.2.2** (`gpt-4o-2024-08-06`, `important_instruction
 - **Nothing leaves your machine.** 100% pure Rust, zero ML or LLM models, zero cloud calls, around a millisecond or less, $0 per check. Your prompts, files and tool arguments stay local.
 - **Benchmarked on public datasets.** On frozen public benchmarks, Beacon v0.18.0 stopped **76/80** AgentDojo attacks (95.0%) with **1/40** false alarms, **81/100** MCPTox sealed holdout attacks (81.0%) with **1/100** false alarms, and **95/100** ASB Indirect attacks (95.0%) with **1/51** false alarms. Full results and competitor comparisons: [beaconfirewall.com/best-ai-firewall-comparison](https://beaconfirewall.com/best-ai-firewall-comparison).
 
-> **Status:** Free download for Windows and Linux at [beaconfirewall.com/download](https://beaconfirewall.com/download). This repository publishes Beacon's documentation, benchmark results, demo and architecture. Beacon Firewall is free to use for individual developers. Beacon's engine source code is not published here.
+> **Status:** **100% Open Source (AGPL-3.0).** Prebuilt binaries for Windows and Linux at [beaconfirewall.com/download](https://beaconfirewall.com/download), or build from source on Linux, macOS, and Windows with `cargo build --release`. Free for individual developers and open-source use; [commercial licences](LICENSE-COMMERCIAL.md) are available for companies and teams.
 
 ---
 
@@ -640,7 +656,11 @@ If Beacon is useful to you, please **star this repository** to follow releases a
 
 ## License
 
-Beacon Firewall is **free to use** for individual developers. It is not open source: the engine source code is not published, and redistribution or reverse engineering is not allowed. Commercial and team use needs a licence. See the [Beacon Firewall License](LICENSE). For team or commercial licensing, email [contact@beaconfirewall.com](mailto:contact@beaconfirewall.com).
+Beacon Firewall is **100% open source** under the **GNU Affero General Public License v3.0 (AGPL-3.0)**. See [LICENSE](LICENSE) for the full text.
+
+- **Individual & open-source use:** Free to use, audit, fork, modify, and build from source under AGPL-3.0.
+- **Commercial & team use:** Companies and teams wanting to deploy or embed Beacon without AGPL-3.0 copyleft obligations can obtain a commercial licence. See [LICENSE-COMMERCIAL.md](LICENSE-COMMERCIAL.md) or email [contact@beaconfirewall.com](mailto:contact@beaconfirewall.com).
+- **Integrations & test kit:** [`integrations/`](integrations/) and [`test-kit/`](test-kit/) are separately licensed under the **MIT License**.
 
 ---
 

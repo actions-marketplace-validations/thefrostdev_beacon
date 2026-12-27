@@ -1,12 +1,14 @@
 # Contributing to Beacon Firewall
 
-Fork Beacon and make it work with your agent. Community contributions are welcome under the MIT License in three forms:
+Fork Beacon, inspect the Rust engine, and make it work with your agent. Community contributions are welcome across four areas:
+
+- **Rust engine & UI (`engine/`, `ui/`):** detection rules, parser hardening, kill-switch improvements, and bug fixes under **AGPL-3.0**. Run `cargo test` before opening a PR.
 
 - **Integrations:** add a new MCP or agent integration under [`integrations/`](integrations/), starting from the [custom agent template](integrations/custom-agent-template/) or the [MCP wrapper](integrations/mcp-wrapper/).
 - **Test cases:** add a prompt-injection or exfiltration case to [`test-kit/cases.json`](test-kit/cases.json), starting from the [custom attack template](test-kit/custom-attack-template.json).
 - **Custom rule packs:** share extra blocking rules in `integrations/<your-pack>/`, starting from the [example rule pack](integrations/custom-agent-template/rules.json).
 
-The compiled Beacon Firewall engine is proprietary and stays under the [Beacon Firewall License](LICENSE). Please do not submit engine code or binaries.
+The Rust engine and desktop app (`engine/`, `ui/`) are open source under **AGPL-3.0** ([LICENSE](LICENSE)). The templates in `integrations/` and `test-kit/` remain **MIT-licensed**.
 
 ## Fork, test, open a pull request
 
@@ -61,4 +63,4 @@ to what they actually do. Better mappings mean fewer false alarms.
 
 3. **Open a pull request.** Say which MCP server and version the tool comes from, and link its documentation if you can.
 
-Registry changes stay under the Beacon Firewall License, unless a file says otherwise.
+Registry changes are licensed under AGPL-3.0 ([LICENSE](LICENSE)), unless a file says otherwise.
