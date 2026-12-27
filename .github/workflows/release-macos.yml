@@ -1,0 +1,126 @@
+name: Release macOS
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to build and upload the macOS archives to
+        required: false
+        default: v0.19.2
+        type: string
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-macos:
+    name: Build macOS archives
+    runs-on: macos-14
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Work out the release tag
+        id: tag
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            TAG="${{ inputs.tag }}"
+          else
+            TAG="${GITHUB_REF_NAME}"
+          fi
+          TAG="${TAG:-v0.19.2}"
+          case "$TAG" in
+            v*) ;;
+            *) TAG="v$TAG" ;;
+          esac
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "version=${TAG#v}" >> "$GITHUB_OUTPUT"
+          echo "Building macOS archives for $TAG"
+
+      - name: Check out the release tag
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.tag.outputs.tag }}
+
+      - name: Install Rust stable with Apple Silicon and Intel targets
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin,x86_64-apple-darwin
+
+      - name: Build beacon-core and beacon-app for Apple Silicon
+        run: cargo build --release --offline --target aarch64-apple-darwin --bin beacon-core --bin beacon-app
+
+      - name: Build beacon-core and beacon-app for Intel
+        run: cargo build --release --offline --target x86_64-apple-darwin --bin beacon-core --bin beacon-app
+
+      - name: Check the native Apple Silicon binary runs
+        run: |
+          ./target/aarch64-apple-darwin/release/beacon-core --version
+          ./target/aarch64-apple-darwin/release/beacon-app --version
+          file target/aarch64-apple-darwin/release/beacon-core target/x86_64-apple-darwin/release/beacon-core
+
+      - name: Package the macOS archives like the Linux archives
+        env:
+          TAG: ${{ steps.tag.outputs.tag }}
+          VERSION: ${{ steps.tag.outputs.version }}
+        run: |
+          set -eu
+          mkdir -p dist ref
+          # Reuse the LICENSE.txt and README.txt shipped in the Linux archive of the same release
+          if gh release download "$TAG" --pattern "beacon-${TAG}-linux-x86_64.tar.gz" --dir ref --clobber; then
+            tar -xzf "ref/beacon-${TAG}-linux-x86_64.tar.gz" -C ref
+            cp "ref/beacon-${TAG}-linux-x86_64/LICENSE.txt" ref/LICENSE.txt
+            cp "ref/beacon-${TAG}-linux-x86_64/README.txt" ref/README.txt
+          else
+            echo "No Linux archive on $TAG, using the repository LICENSE and README instead"
+            cp LICENSE ref/LICENSE.txt
+            cp README.md ref/README.txt
+          fi
+          for pair in aarch64-apple-darwin:macos-aarch64 x86_64-apple-darwin:macos-x86_64; do
+            target="${pair%%:*}"
+            plat="${pair##*:}"
+            name="beacon-${TAG}-${plat}"
+            rm -rf "stage/$name"
+            mkdir -p "stage/$name"
+            cp "target/$target/release/beacon-core" "target/$target/release/beacon-app" "stage/$name/"
+            chmod 755 "stage/$name/beacon-core" "stage/$name/beacon-app"
+            cp ref/LICENSE.txt ref/README.txt "stage/$name/"
+            chmod 644 "stage/$name/LICENSE.txt" "stage/$name/README.txt"
+            tar -czf "dist/$name.tar.gz" -C stage "$name"
+          done
+          ls -l dist
+          for f in dist/*.tar.gz; do tar -tzvf "$f"; done
+
+      - name: Compute SHA-256 sums
+        run: |
+          cd dist
+          shasum -a 256 *.tar.gz | tee SHA256SUMS-macos.txt
+          echo "SHA-256 sums for the macOS archives:"
+          cat SHA256SUMS-macos.txt
+
+      - name: Upload the macOS archives to the release
+        env:
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          set -eu
+          gh release view "$TAG" >/dev/null
+          gh release upload "$TAG" dist/beacon-"$TAG"-macos-aarch64.tar.gz dist/beacon-"$TAG"-macos-x86_64.tar.gz --clobber
+
+      - name: Add the macOS sums to SHA256SUMS.txt on the release
+        env:
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          set -eu
+          mkdir -p sums
+          if gh release download "$TAG" --pattern SHA256SUMS.txt --dir sums --clobber; then
+            grep -Ev -- '-macos-(aarch64|x86_64).tar.gz'\|-macos-x86_64.tar.gz' sums/SHA256SUMS.txt > sums/new.txt || true
+          else
+            : > sums/new.txt
+          fi
+          cat dist/SHA256SUMS-macos.txt >> sums/new.txt
+          mv sums/new.txt sums/SHA256SUMS.txt
+          cat sums/SHA256SUMS.txt
+          gh release upload "$TAG" sums/SHA256SUMS.txt --clobber
