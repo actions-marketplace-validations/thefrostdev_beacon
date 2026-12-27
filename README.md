@@ -43,7 +43,7 @@ brew install thefrostdev/tap/beacon
 
 The [Beacon Homebrew tap](https://github.com/thefrostdev/homebrew-tap) supports macOS (Apple Silicon and Intel) and Linux (x86_64 and ARM64). It installs `beacon-core` and `beacon-app`.
 
-**Linux one-line install (x86_64 and ARM64):**
+**Linux and macOS one-line install (x86_64 and ARM64):**
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/thefrostdev/beacon/main/install.sh | sh
@@ -55,7 +55,7 @@ curl -fsSL https://raw.githubusercontent.com/thefrostdev/beacon/main/install.sh 
 irm https://raw.githubusercontent.com/thefrostdev/beacon/main/install.ps1 | iex
 ```
 
-The installers pick the latest release, check the SHA-256 checksum, and put `beacon-core` and `beacon-app` in `~/.local/bin` on Linux or `%LOCALAPPDATA%\Beacon` on Windows. Then run `beacon-core demo`.
+The installers pick the latest release, check the SHA-256 checksum, and put `beacon-core` and `beacon-app` in `~/.local/bin` on Linux and macOS or `%LOCALAPPDATA%\Beacon` on Windows. Then run `beacon-core demo`.
 
 **Manual downloads ([v0.19.2](https://github.com/thefrostdev/beacon/releases/tag/v0.19.2)):**
 

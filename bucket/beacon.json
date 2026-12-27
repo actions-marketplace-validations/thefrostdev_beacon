@@ -3,14 +3,14 @@
     "description": "Offline firewall for AI agents. Checks each tool call before it runs.",
     "homepage": "https://beaconfirewall.com",
     "license": {
-        "identifier": "Proprietary",
+        "identifier": "AGPL-3.0-only",
         "url": "https://beaconfirewall.com/downloads/LICENSE.txt"
     },
     "architecture": {
         "64bit": {
             "url": "https://github.com/thefrostdev/beacon/releases/download/v0.19.2/beacon-v0.19.2-windows-x86_64.zip",
-            "hash": "d5ee8c60b04cd5614118d4264bc66fa68d59468ea44396a6c1c0e2553cd1451a",
-            "extract_dir": "beacon-v0.19.0-windows-x86_64"
+            "hash": "524366e749a37d0035c2951f527359200210ec0c44ac0544cd6525debcd36e19",
+            "extract_dir": "beacon-v0.19.2-windows-x86_64"
         }
     },
     "bin": [

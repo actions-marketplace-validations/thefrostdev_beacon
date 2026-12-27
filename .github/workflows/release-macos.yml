@@ -69,14 +69,15 @@ jobs:
         run: |
           set -eu
           mkdir -p dist ref
-          # Reuse the LICENSE.txt and README.txt shipped in the Linux archive of the same release
+          # Always ship the repository AGPL-3.0 LICENSE as LICENSE.txt
+          cp LICENSE ref/LICENSE.txt
+          grep -q "GNU AFFERO GENERAL PUBLIC LICENSE" ref/LICENSE.txt
+          # Reuse the README.txt shipped in the Linux archive of the same release when there is one
           if gh release download "$TAG" --pattern "beacon-${TAG}-linux-x86_64.tar.gz" --dir ref --clobber; then
             tar -xzf "ref/beacon-${TAG}-linux-x86_64.tar.gz" -C ref
-            cp "ref/beacon-${TAG}-linux-x86_64/LICENSE.txt" ref/LICENSE.txt
             cp "ref/beacon-${TAG}-linux-x86_64/README.txt" ref/README.txt
           else
-            echo "No Linux archive on $TAG, using the repository LICENSE and README instead"
-            cp LICENSE ref/LICENSE.txt
+            echo "No Linux archive on $TAG, using the repository README instead"
             cp README.md ref/README.txt
           fi
           for pair in aarch64-apple-darwin:macos-aarch64 x86_64-apple-darwin:macos-x86_64; do

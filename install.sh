@@ -1,5 +1,5 @@
 #!/usr/bin/env sh
-# Beacon Firewall one-line installer for Linux.
+# Beacon Firewall one-line installer for Linux and macOS.
 #
 #   curl -fsSL https://raw.githubusercontent.com/thefrostdev/beacon/main/install.sh | sh
 #
@@ -45,26 +45,19 @@ os="$(uname -s 2>/dev/null || echo unknown)"
 arch="$(uname -m 2>/dev/null || echo unknown)"
 
 case "$os" in
-  Linux) ;;
-  Darwin)
-    say "Beacon Firewall does not ship a macOS build yet. macOS is in development."
-    say ""
-    say "What you can do now:"
-    say "  - Follow macOS testing updates: https://github.com/${REPO}/issues/2"
-    say "  - Run the Linux build inside a Linux VM or container on your Mac."
-    say "  - See every release: https://github.com/${REPO}/releases/latest"
-    exit 1
-    ;;
+  Linux) os_name="linux" ;;
+  Darwin) os_name="macos" ;;
   *)
-    fail "unsupported system '${os}'. Beacon Firewall ships Linux and Windows builds. See https://github.com/${REPO}/releases/latest"
+    fail "unsupported system '${os}'. Beacon Firewall ships Linux, macOS and Windows builds. See https://github.com/${REPO}/releases/latest"
     ;;
 esac
 
 case "$arch" in
-  x86_64|amd64) plat="linux-x86_64" ;;
-  aarch64|arm64) plat="linux-aarch64" ;;
-  *) fail "unsupported CPU '${arch}'. Beacon Firewall ships Linux x86_64 and Linux ARM64 (aarch64) builds." ;;
+  x86_64|amd64) cpu="x86_64" ;;
+  aarch64|arm64) cpu="aarch64" ;;
+  *) fail "unsupported CPU '${arch}'. Beacon Firewall ships x86_64 and ARM64 (aarch64) builds." ;;
 esac
+plat="${os_name}-${cpu}"
 
 if [ -n "${BEACON_INSTALL_DIR:-}" ]; then
   install_dir="$BEACON_INSTALL_DIR"
