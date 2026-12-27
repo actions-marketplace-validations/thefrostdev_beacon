@@ -88,6 +88,22 @@
 ---
 
 
+## Install in 10 seconds
+
+Linux (x86_64 and ARM64):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/thefrostdev/beacon/main/install.sh | sh
+```
+
+Windows PowerShell (x86_64):
+
+```powershell
+irm https://raw.githubusercontent.com/thefrostdev/beacon/main/install.ps1 | iex
+```
+
+The installer always picks the latest release, checks the SHA-256 checksum, and puts `beacon-core` and `beacon-app` in `~/.local/bin` on Linux or `%LOCALAPPDATA%\Beacon` on Windows. Then run `beacon-core demo`.
+
 ## Test Beacon in 30 seconds
 
 The [`test-kit/`](test-kit/) folder runs 8 safe synthetic cases through your local `beacon-core` binary and prints the real verdict for each one.
