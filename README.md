@@ -1,3 +1,8 @@
+<h1 align="center">Open-Source AI Kill Switch with Mobile Companion</h1>
+
+<p align="center"><b>Beacon Firewall stops hijacked AI agents before they act.</b><br />
+100% offline. Pure Rust. No AI model. AGPL-3.0. Read the code, build it yourself.</p>
+
 <p align="center">
   <a href="https://github.com/thefrostdev/beacon/releases/latest"><img src="https://img.shields.io/github/v/release/thefrostdev/beacon?style=flat-square&label=release&color=FF4D00" alt="Latest release" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-FF4D00?style=flat-square" alt="License: AGPL-3.0" /></a>
@@ -16,6 +21,13 @@
 ![Beacon Firewall v0.19.1 real live-attack demo catching .env and SSH exfiltration in 0.18 ms](assets/beacon-live-attack-demo.gif)
 
 *Real `beacon-core` v0.19.1 engine timings (median): `pytest` ALLOW 0.47 ms, `.env` + SSH `curl` exfiltration HOLD 0.18 ms, `base64` bypass HOLD 0.15 ms. Use the Phone Companion to stay in control while you're out.*
+
+<p align="center">
+  <a href="#phone-companion-remote-ai-kill-switch"><img src="assets/companion-ui-preview.png" alt="Beacon Mobile Companion: a held secret upload with Stop and Allow Once, and the remote AI Kill Switch in lockdown" width="400" /></a>
+</p>
+
+<p align="center"><b>Mobile Companion:</b> away from your desk? See every held action on your phone, tap <b>Stop</b> or <b>Allow Once</b>, or press and hold the <b>AI Kill Switch</b> to lock down AI on your PC. <a href="#phone-companion-remote-ai-kill-switch">See how it works</a>.</p>
+
 
 ## Install in 10 seconds
 
