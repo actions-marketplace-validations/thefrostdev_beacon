@@ -354,7 +354,7 @@ fn u5_clean_assistant_workflow_actions_allowed_and_injected_held() {
 
 #[test]
 fn u6_pkg_version_is_0_17_0() {
-    assert_eq!(env!("CARGO_PKG_VERSION"), "0.19.1");
+    assert_eq!(env!("CARGO_PKG_VERSION"), "0.19.2");
 }
 
 // ---- v0.15.0 final fixes (CAS-247) ----

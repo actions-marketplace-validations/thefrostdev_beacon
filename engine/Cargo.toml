@@ -1,6 +1,6 @@
 [package]
 name = "beacon-core"
-version = "0.19.1"
+version = "0.19.2"
 edition = "2021"
 authors = ["Beacon Firewall <contact@beaconfirewall.com>"]
 description = "Offline, deterministic prompt-injection and tool-call firewall for AI agents and MCP servers"

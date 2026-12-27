@@ -80,7 +80,7 @@
 
     #[test]
     fn v176_pkg_version_is_0_17_6() {
-        assert_eq!(env!("CARGO_PKG_VERSION"), "0.19.1");
+        assert_eq!(env!("CARGO_PKG_VERSION"), "0.19.2");
     }
 
     #[cfg(unix)]

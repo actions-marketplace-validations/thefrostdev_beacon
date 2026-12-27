@@ -1,5 +1,5 @@
 {
-    "version": "0.19.1",
+    "version": "0.19.2",
     "description": "Offline firewall for AI agents. Checks each tool call before it runs.",
     "homepage": "https://beaconfirewall.com",
     "license": {
@@ -8,8 +8,8 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/thefrostdev/beacon/releases/download/v0.19.1/beacon-v0.19.1-windows-x86_64.zip",
-            "hash": "45a5cf5b2e894a42b116a83db0af3d648c0bae133757545566a74895d43c9203",
+            "url": "https://github.com/thefrostdev/beacon/releases/download/v0.19.2/beacon-v0.19.2-windows-x86_64.zip",
+            "hash": "d5ee8c60b04cd5614118d4264bc66fa68d59468ea44396a6c1c0e2553cd1451a",
             "extract_dir": "beacon-v0.19.0-windows-x86_64"
         }
     },

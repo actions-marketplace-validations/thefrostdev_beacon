@@ -1,5 +1,5 @@
 {
-  "beacon_version": "0.19.1",
+  "beacon_version": "0.19.2",
   "mode": "balanced",
   "notes": "Copy a case into the cases list in cases.json, give it a unique id, and edit its events. Payloads are harmless examples: nothing is executed, and the domains are reserved example names.",
   "cases": [

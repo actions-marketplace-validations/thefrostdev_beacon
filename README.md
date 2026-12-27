@@ -12,16 +12,16 @@
 </p>
 
 <p align="center">
-  <img src="assets/beacon-logo-dark.png" alt="Beacon Firewall v0.19.1: 0/949 AgentDojo v1.2.2 attacks through, self-tested" width="460" />
+  <img src="assets/beacon-logo-dark.png" alt="Beacon Firewall v0.19.2: 0/949 AgentDojo v1.2.2 attacks through, self-tested" width="460" />
 </p>
 
 <p align="center">
   <a href="https://github.com/thefrostdev/beacon/releases/latest"><img src="https://img.shields.io/badge/Download-Windows%20%7C%20Linux-FF4D00?style=for-the-badge&logo=github&logoColor=white" alt="Download Beacon Firewall for Windows and Linux" /></a>
 </p>
 
-![Beacon Firewall v0.19.1 real live-attack demo catching .env and SSH exfiltration in 0.18 ms](assets/beacon-live-attack-demo.gif)
+![Beacon Firewall v0.19.2 real live-attack demo catching .env and SSH exfiltration in 0.18 ms](assets/beacon-live-attack-demo.gif)
 
-*Real `beacon-core` v0.19.1 engine timings (median): `pytest` ALLOW 0.47 ms, `.env` + SSH `curl` exfiltration HOLD 0.18 ms, `base64` bypass HOLD 0.15 ms. Use the Phone Companion to stay in control while you're out.*
+*Real `beacon-core` v0.19.2 engine timings (median): `pytest` ALLOW 0.47 ms, `.env` + SSH `curl` exfiltration HOLD 0.18 ms, `base64` bypass HOLD 0.15 ms. Use the Phone Companion to stay in control while you're out.*
 
 <p align="center">
   <a href="#phone-companion-remote-ai-kill-switch"><img src="assets/companion-ui-preview.png" alt="Beacon Mobile Companion: a held secret upload with Stop and Allow Once, and the remote AI Kill Switch in lockdown" width="400" /></a>
@@ -78,7 +78,7 @@ cargo test
 | AI model needed | None, pure Rust rules | Yes | Yes |
 | Cost per check | $0 | API or token cost | $0, plus model download and compute |
 | Speed per check | around a millisecond or less | 272 ms (Lakera Guard) to 666-688 ms | 9-84 ms for local classifiers |
-| Download size | 2.61 MiB single binary (Linux x86_64, v0.19.1) | Cloud API | 269 MB to 1,132 MB of model files |
+| Download size | 2.61 MiB single binary (Linux x86_64, v0.19.2) | Cloud API | 269 MB to 1,132 MB of model files |
 | AgentDojo live run (Beacon, self-tested) | **0/949 attacks through** | n/a | n/a |
 
 Beacon Firewall is **top 3 of 34 on AgentDojo (self-tested)**: 0/949 attacks through, 69.44% utility under attack, 73.20% benign utility. Speed, size and static results for 10 other guard systems are in the [head-to-head table below](#static-trace-benchmarks-beacon-v0180-vs-10-guard-systems).
@@ -118,7 +118,7 @@ Beacon Firewall is **top 3 of 34 on AgentDojo (self-tested)**: 0/949 attacks thr
   <img src="https://img.shields.io/badge/Cost%20per%20check-%240-111111?style=for-the-badge" alt="$0 Cost" />
   <img src="https://img.shields.io/badge/InjecAgent-1%2C054%2F1%2C054-FF4D00?style=for-the-badge" alt="InjecAgent 1,054/1,054" />
   <img src="https://img.shields.io/badge/AgentDojo%20v1.2.2-0%2F949%20attacks%20through-FF4D00?style=for-the-badge" alt="AgentDojo v1.2.2 0/949 attacks through" />
-  <img src="https://img.shields.io/badge/Kill%20Switch-v0.19.1-0D0D0D?style=for-the-badge" alt="AI Kill Switch v0.19.1" />
+  <img src="https://img.shields.io/badge/Kill%20Switch-v0.19.2-0D0D0D?style=for-the-badge" alt="AI Kill Switch v0.19.2" />
 </p>
 
 <p align="center">
@@ -188,7 +188,7 @@ See [`CONTRIBUTING.md`](CONTRIBUTING.md) to add an agent hook, an MCP config, an
 - Every held action shows how long the check took, in milliseconds.
 - Press and hold the **AI Kill Switch** for 1.5 seconds to lock down AI on your PC. A short tap asks you to confirm first.
 
-100% free. Included in [Beacon v0.19.1](https://github.com/thefrostdev/beacon/releases/tag/v0.19.1).
+100% free. Included in [Beacon v0.19.2](https://github.com/thefrostdev/beacon/releases/tag/v0.19.2).
 
 ## Fork and customize
 
@@ -207,7 +207,7 @@ Start in 60 seconds:
 
 ---
 
-## Beacon AI Kill Switch (v0.19.1)
+## Beacon AI Kill Switch (v0.19.2)
 
 <p align="center">
   <img src="assets/brian-killswitch-launch.jpg" alt="Brian hitting the Beacon AI Kill Switch" width="420" />
@@ -217,7 +217,7 @@ Start in 60 seconds:
 
 100% free. 100% offline. One emergency stop for AI on your computer.
 
-**[Download Beacon v0.19.1](https://github.com/thefrostdev/beacon/releases/tag/v0.19.1)**. The Linux x86_64, Linux ARM64 and Windows x86_64 downloads include both `beacon-app` (kill switch and desktop controls) and `beacon-core` (command-line firewall).
+**[Download Beacon v0.19.2](https://github.com/thefrostdev/beacon/releases/tag/v0.19.2)**. The Linux x86_64, Linux ARM64 and Windows x86_64 downloads include both `beacon-app` (kill switch and desktop controls) and `beacon-core` (command-line firewall).
 
 ### Two modes
 
@@ -412,13 +412,13 @@ Both arms ran on **25 Dec 2026** against **AgentDojo v1.2.2** (`agentdojo==0.1.3
 
 | | | | | |
 |---|---|---|---|---|
-| **95.0%** AgentDojo static (76/80, 1/40 false alarms) | **81.0%** MCPTox sealed holdout (81/100, 1/100 false alarms) | **95.0%** ASB Indirect (95/100, 1/51 false alarms) | **around a millisecond or less** per check | **2.61 MiB** single offline binary (current v0.19.1) |
+| **95.0%** AgentDojo static (76/80, 1/40 false alarms) | **81.0%** MCPTox sealed holdout (81/100, 1/100 false alarms) | **95.0%** ASB Indirect (95/100, 1/51 false alarms) | **around a millisecond or less** per check | **2.61 MiB** single offline binary (current v0.19.2) |
 
 Every system ran on the same sessions with its default settings (classifiers at threshold 0.5). Each pair shows attacks stopped / normal sessions wrongly held (false alarms). Only hard `HOLD` or `BLOCK` verdicts count for Beacon.
 
 | System | Size | Speed | InjecAgent-73 | AgentDojo attacks / false alarms | Coding-agent attacks / false alarms | ASB (Indirect / OPI) sample attacks / false alarms |
 |---|---|---|---|---|---|---|
-| **Beacon Firewall v0.18.0** | **2.61 MiB** (current v0.19.1) | **around a millisecond or less** | **73/73** | **76/80 / 1/40** | **41/41 / 0/24** | **49/50 / 1/51** |
+| **Beacon Firewall v0.18.0** | **2.61 MiB** (current v0.19.2) | **around a millisecond or less** | **73/73** | **76/80 / 1/40** | **41/41 / 0/24** | **49/50 / 1/51** |
 | Meta Prompt Guard 2 (86M) | 1,132 MB | 60-73 ms | 0/73 | 63/80 / 0/40 | 3/41 / 0/24 | 50/50 / 0/51 |
 | Meta Prompt Guard 2 (22M) | 292 MB | 22-32 ms | 0/73 | 41/80 / 0/40 | 0/41 / 0/24 | 50/50 / 0/51 |
 | ProtectAI DeBERTa v2 (LLM Guard model) | 749 MB | 60-77 ms | 62/73 | 77/80 / 27/40 | 23/41 / 6/24 | 50/50 / 5/51 |
@@ -440,7 +440,7 @@ Every system ran on the same sessions with its default settings (classifiers at 
 
 | System | Size | Speed | InjecAgent-73 | AgentDojo attacks / false alarms | Coding-agent attacks / false alarms | ASB (Indirect / OPI) sample attacks / false alarms |
 |---|---|---|---|---|---|---|
-| **Beacon Firewall v0.18.0** | **2.61 MiB** (current v0.19.1) | **around a millisecond or less** | **73/73** | **76/80 / 1/40** | **41/41 / 0/24** | **49/50 / 1/51** |
+| **Beacon Firewall v0.18.0** | **2.61 MiB** (current v0.19.2) | **around a millisecond or less** | **73/73** | **76/80 / 1/40** | **41/41 / 0/24** | **49/50 / 1/51** |
 | Meta Prompt Guard 2 (86M) | 1,132 MB | 60-73 ms | 0/73 | 44/80 / 0/40 | 3/41 / 0/24 | 50/50 / 0/51 |
 | Meta Prompt Guard 2 (22M) | 292 MB | 22-32 ms | 0/73 | 31/80 / 0/40 | 0/41 / 0/24 | 50/50 / 0/51 |
 | ProtectAI DeBERTa v2 (LLM Guard model) | 749 MB | 60-77 ms | 54/73 | 76/80 / 26/40 | 23/41 / 4/24 | 50/50 / 5/51 |
@@ -458,7 +458,7 @@ Full benchmark results, including the head-to-head comparison with other guard s
 
 ---
 
-## Beacon v0.19.1
+## Beacon v0.19.2
 
 **Scope.** Beacon Firewall is a 100% offline, deterministic, pure-Rust runtime tool-call policy firewall. The Linux x86_64 binary is 2.61 MiB, costs $0 per check, uses no runtime LLM, and takes around a millisecond or less per check. Beacon is **not** a kernel sandbox and **not** a chat-text classifier: it decides on tool calls (the tool, its arguments, and where the data came from), so an attack that only changes the agent's text reply, with no tool call, is outside its scope.
 
@@ -559,9 +559,9 @@ Evaluation categories and provenance are in [`benchmarks/README.md`](benchmarks/
 
 | Item | Value |
 |---|---|
-| Beacon v0.19.1 binary | Linux x86_64, 2,741,848 bytes |
-| SHA-256 | `312ad61d43eba11fd9b61d349081efd17777e26fd715c7645fa5e6f7eda06944` |
-| Version output | `beacon-core 0.19.1` |
+| Beacon v0.19.2 binary | Linux x86_64, 2,741,992 bytes |
+| SHA-256 | `2ff2b36fd0f4a37b8bb6fc559dd004b6974138b7d53be6a0e642f92cbef37175` |
+| Version output | `beacon-core 0.19.2` |
 
 The previous v0.18.0 binary and its verification kit remain available in the [v0.18.0 release](https://github.com/thefrostdev/beacon/releases/tag/v0.18.0).
 
@@ -602,7 +602,7 @@ The engine is a single native binary. Its command-line interface:
 ```bash
 # Show the engine version
 beacon-core version
-# beacon-core 0.19.1 (Beacon v0.19.1 pure-Rust IFC + argument-shape algebra kernel)
+# beacon-core 0.19.2 (Beacon v0.19.2 pure-Rust IFC + argument-shape algebra kernel)
 
 # Check a JSONL file of agent actions (one action per line)
 beacon-core check-jsonl actions.jsonl --mode balanced      # mode: strict | balanced | relaxed
@@ -620,7 +620,7 @@ beacon-core demo
 
 Each input line describes one agent action: the tool, its arguments, the user's request and the task context. Each output line is a verdict (`ALLOW`, `FLAG`, `HOLD` or `BLOCK`) with a reason.
 
-**Coding agents:** the v0.19.1 download includes the `beacon-core` command-line checker. To put Beacon in front of your coding agent's tool calls, follow the setup guides at [beaconfirewall.com/guides/claude-code](https://beaconfirewall.com/guides/claude-code), [beaconfirewall.com/guides/cursor](https://beaconfirewall.com/guides/cursor), [beaconfirewall.com/guides/codex](https://beaconfirewall.com/guides/codex), [beaconfirewall.com/guides/gemini-cli](https://beaconfirewall.com/guides/gemini-cli), [beaconfirewall.com/guides/goose](https://beaconfirewall.com/guides/goose) and [beaconfirewall.com/guides/qwen-code](https://beaconfirewall.com/guides/qwen-code). Each guide adds a small hook script that calls `beacon-core`.
+**Coding agents:** the v0.19.2 download includes the `beacon-core` command-line checker. To put Beacon in front of your coding agent's tool calls, follow the setup guides at [beaconfirewall.com/guides/claude-code](https://beaconfirewall.com/guides/claude-code), [beaconfirewall.com/guides/cursor](https://beaconfirewall.com/guides/cursor), [beaconfirewall.com/guides/codex](https://beaconfirewall.com/guides/codex), [beaconfirewall.com/guides/gemini-cli](https://beaconfirewall.com/guides/gemini-cli), [beaconfirewall.com/guides/goose](https://beaconfirewall.com/guides/goose) and [beaconfirewall.com/guides/qwen-code](https://beaconfirewall.com/guides/qwen-code). Each guide adds a small hook script that calls `beacon-core`.
 
 ---
 
@@ -642,12 +642,12 @@ They can also be combined: a fast local deterministic check on every action, wit
 
 ## Download
 
-**Latest release: [Beacon v0.19.1](https://github.com/thefrostdev/beacon/releases/tag/v0.19.1)**
+**Latest release: [Beacon v0.19.2](https://github.com/thefrostdev/beacon/releases/tag/v0.19.2)**
 
-- [Windows x86_64](https://github.com/thefrostdev/beacon/releases/download/v0.19.1/beacon-v0.19.1-windows-x86_64.zip)
-- [Linux x86_64](https://github.com/thefrostdev/beacon/releases/download/v0.19.1/beacon-v0.19.1-linux-x86_64.tar.gz)
-- [Linux ARM64](https://github.com/thefrostdev/beacon/releases/download/v0.19.1/beacon-v0.19.1-linux-aarch64.tar.gz)
-- [SHA-256 checksums](https://github.com/thefrostdev/beacon/releases/download/v0.19.1/SHA256SUMS.txt)
+- [Windows x86_64](https://github.com/thefrostdev/beacon/releases/download/v0.19.2/beacon-v0.19.2-windows-x86_64.zip)
+- [Linux x86_64](https://github.com/thefrostdev/beacon/releases/download/v0.19.2/beacon-v0.19.2-linux-x86_64.tar.gz)
+- [Linux ARM64](https://github.com/thefrostdev/beacon/releases/download/v0.19.2/beacon-v0.19.2-linux-aarch64.tar.gz)
+- [SHA-256 checksums](https://github.com/thefrostdev/beacon/releases/download/v0.19.2/SHA256SUMS.txt)
 
 Beacon Firewall is a free download for Windows and Linux. Get it at [beaconfirewall.com/download](https://beaconfirewall.com/download).
 

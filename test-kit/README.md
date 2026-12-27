@@ -10,7 +10,7 @@ Needs Python 3.8 or newer, and a Beacon Firewall binary. No extra packages.
 
 ## Run it
 
-Download Beacon Firewall v0.19.1 from [beaconfirewall.com/download](https://beaconfirewall.com/download), then:
+Download Beacon Firewall v0.19.2 from [beaconfirewall.com/download](https://beaconfirewall.com/download), then:
 
 ```bash
 cd test-kit
