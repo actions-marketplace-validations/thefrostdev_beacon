@@ -1,5 +1,5 @@
 name: Beacon AI Agent Firewall
-description: Offline deterministic Rust firewall for AI agents and MCP servers. Scans tool calls and prompt-injection payloads in CI with zero external dependencies.
+description: Offline pure-Rust AI agent & MCP firewall for CI. Scans tool calls and prompt-injection payloads with zero deps.
 author: Beacon Firewall
 branding:
   icon: shield
