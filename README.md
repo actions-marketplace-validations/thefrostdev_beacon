@@ -8,6 +8,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-FF4D00?style=flat-square" alt="License: AGPL-3.0" /></a>
   <img src="https://img.shields.io/badge/platforms-Windows%20%7C%20Linux%20%7C%20macOS-111111?style=flat-square" alt="Platforms: Windows, Linux and macOS" />
   <img src="https://img.shields.io/badge/network-100%25%20offline-FF4D00?style=flat-square" alt="100% offline" />
+  <a href="https://github.com/thefrostdev/beacon/actions/workflows/ci.yml"><img src="https://github.com/thefrostdev/beacon/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
 </p>
 
 <p align="center">
