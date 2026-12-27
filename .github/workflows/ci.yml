@@ -21,13 +21,14 @@ jobs:
 
       # The runner checks the repo out under /home/runner. Some tests check paths
       # with no project folder, and those treat anything under HOME as a home
-      # location, so point HOME outside the checkout while keeping the toolchain.
+      # location, so point HOME outside the checkout (and outside the temp dirs)
       - name: Keep HOME outside the checkout for tests
         run: |
           echo "RUSTUP_HOME=${RUSTUP_HOME:-$HOME/.rustup}" >> "$GITHUB_ENV"
           echo "CARGO_HOME=${CARGO_HOME:-$HOME/.cargo}" >> "$GITHUB_ENV"
-          mkdir -p /tmp/beacon-ci-home
-          echo "HOME=/tmp/beacon-ci-home" >> "$GITHUB_ENV"
+          sudo mkdir -p /opt/beacon-ci-home
+          sudo chown "$(id -u):$(id -g)" /opt/beacon-ci-home
+          echo "HOME=/opt/beacon-ci-home" >> "$GITHUB_ENV"
 
       - name: Run tests
         run: cargo test --offline
