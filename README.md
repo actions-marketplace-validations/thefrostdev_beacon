@@ -17,6 +17,37 @@
 
 *Real `beacon-core` v0.19.1 engine timings (median): `pytest` ALLOW 0.47 ms, `.env` + SSH `curl` exfiltration HOLD 0.18 ms, `base64` bypass HOLD 0.15 ms. Use the Phone Companion to stay in control while you're out.*
 
+## Install in 10 seconds
+
+Linux (x86_64 and ARM64):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/thefrostdev/beacon/main/install.sh | sh
+```
+
+Windows PowerShell (x86_64):
+
+```powershell
+irm https://raw.githubusercontent.com/thefrostdev/beacon/main/install.ps1 | iex
+```
+
+The installer always picks the latest release, checks the SHA-256 checksum, and puts `beacon-core` and `beacon-app` in `~/.local/bin` on Linux or `%LOCALAPPDATA%\Beacon` on Windows. Then run `beacon-core demo`.
+
+## Beacon vs cloud guardrails vs local model guards
+
+| | **Beacon Firewall** | Cloud guardrail APIs | Local model guards |
+|---|---|---|---|
+| Runs where | On your device | Provider's cloud | On your device, needs a model |
+| Data leaves your machine | No | Yes | No |
+| AI model needed | None, pure Rust rules | Yes | Yes |
+| Cost per check | $0 | API or token cost | $0, plus model download and compute |
+| Speed per check | around a millisecond or less | 272 ms (Lakera Guard) to 666-688 ms | 9-84 ms for local classifiers |
+| Download size | 1.91 MiB single binary | Cloud API | 269 MB to 1,132 MB of model files |
+| AgentDojo live run (Beacon, self-tested) | **0/949 attacks through** | n/a | n/a |
+
+Beacon Firewall is **top 3 of 34 on AgentDojo (self-tested)**: 0/949 attacks through, 69.44% utility under attack, 73.20% benign utility. Speed, size and static results for 10 other guard systems are in the [head-to-head table below](#static-trace-benchmarks-beacon-v0180-vs-10-guard-systems).
+
+
 <p align="center">
   <img src="assets/brian-happy-small.png" alt="Brian, the Beacon mascot" width="110" />
 </p>
@@ -60,14 +91,15 @@
 
 <p align="center">
   <a href="https://beaconfirewall.com"><b>Website</b></a> •
-  <a href="#beacon-ai-kill-switch-v0190"><b>AI Kill Switch</b></a> •
-  <a href="#beacon-ai-kill-switch-v0190"><b>AI Kill Switch</b></a> •
+  <a href="#beacon-ai-kill-switch-v0191"><b>AI Kill Switch</b></a> •
+  <a href="#phone-companion-remote-ai-kill-switch"><b>Phone Companion</b></a> •
   <a href="#live-demo"><b>Live Demo</b></a> •
   <a href="#agentdojo-v122-live-benchmark-self-tested"><b>Benchmarks</b></a> •
   <a href="#architecture"><b>Architecture</b></a> •
   <a href="docs/what-beacon-doesnt-catch.md"><b>What Beacon Doesn't Catch</b></a> •
   <a href="https://beaconfirewall.com/download"><b>Free Download</b></a> •
   <a href="https://x.com/beaconfirewall"><b>X @beaconfirewall</b></a> •
+  <a href="https://github.com/thefrostdev/beacon/discussions"><b>Discussions</b></a> •
   <a href="https://www.reddit.com/r/BeaconFirewall/"><b>r/BeaconFirewall</b></a>
 </p>
 
@@ -88,22 +120,6 @@
 ---
 
 
-## Install in 10 seconds
-
-Linux (x86_64 and ARM64):
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/thefrostdev/beacon/main/install.sh | sh
-```
-
-Windows PowerShell (x86_64):
-
-```powershell
-irm https://raw.githubusercontent.com/thefrostdev/beacon/main/install.ps1 | iex
-```
-
-The installer always picks the latest release, checks the SHA-256 checksum, and puts `beacon-core` and `beacon-app` in `~/.local/bin` on Linux or `%LOCALAPPDATA%\Beacon` on Windows. Then run `beacon-core demo`.
-
 ## Test Beacon in 30 seconds
 
 The [`test-kit/`](test-kit/) folder runs 8 safe synthetic cases through your local `beacon-core` binary and prints the real verdict for each one.
@@ -120,6 +136,32 @@ On Windows, use `.\run-tests.ps1 --binary C:\path\to\beacon-core.exe`. Add your 
 [`integrations/`](integrations/) has MIT-licensed hook and config templates for Claude Code, Cursor and Codex, plus a generic MCP wrapper. The compiled engine stays closed. These folders are the open part you can fork and change.
 
 See [`CONTRIBUTING.md`](CONTRIBUTING.md) to add an agent hook, an MCP config, an attack test case, or a false-positive report.
+
+---
+
+## Phone Companion: remote AI Kill Switch
+
+<p align="center">
+  <img src="assets/companion-ui-preview.png" alt="Beacon Phone Companion showing a held secret upload with Stop and Allow Once, and the remote AI Kill Switch in lockdown" width="560" />
+</p>
+
+**Away from your desk? Stay in control from your phone.**
+
+- Pair your phone from the desktop app's Phone tab.
+- When Beacon holds a risky action, it shows up on your phone at [beaconfirewall.com/companion](https://beaconfirewall.com/companion). Tap **Stop** or **Allow Once**.
+- Every held action shows how long the check took, in milliseconds.
+- Press and hold the **AI Kill Switch** for 1.5 seconds to lock down AI on your PC. A short tap asks you to confirm first.
+
+100% free. Included in [Beacon v0.19.1](https://github.com/thefrostdev/beacon/releases/tag/v0.19.1).
+
+## Fork and customize
+
+The Beacon engine is closed, but two folders are MIT licensed and yours to change:
+
+- [`integrations/`](integrations/): hook and config templates for coding agents, plus a generic MCP wrapper.
+- [`test-kit/`](test-kit/): a runnable set of safe synthetic attack cases. Add your own in [`test-kit/cases.json`](test-kit/cases.json).
+
+**[Fork the repo](https://github.com/thefrostdev/beacon/fork)**, change a hook or add a test case, and send a pull request. Good first issues: [#6](https://github.com/thefrostdev/beacon/issues/6), [#7](https://github.com/thefrostdev/beacon/issues/7), [#8](https://github.com/thefrostdev/beacon/issues/8). Share what you build in [Discussions](https://github.com/thefrostdev/beacon/discussions).
 
 ---
 
