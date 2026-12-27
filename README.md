@@ -13,9 +13,9 @@
   <a href="https://github.com/thefrostdev/beacon/releases/latest"><img src="https://img.shields.io/badge/Download-Windows%20%7C%20Linux-FF4D00?style=for-the-badge&logo=github&logoColor=white" alt="Download Beacon Firewall for Windows and Linux" /></a>
 </p>
 
-![Beacon Firewall v0.19.0 real live-attack demo catching .env and SSH exfiltration in 0.18 ms](assets/beacon-live-attack-demo.gif)
+![Beacon Firewall v0.19.1 real live-attack demo catching .env and SSH exfiltration in 0.18 ms](assets/beacon-live-attack-demo.gif)
 
-*Real `beacon-core` v0.19.0 engine timings (median): `pytest` ALLOW 0.47 ms, `.env` + SSH `curl` exfiltration HOLD 0.18 ms, `base64` bypass HOLD 0.15 ms. Use the Phone Companion to stay in control while you're out.*
+*Real `beacon-core` v0.19.1 engine timings (median): `pytest` ALLOW 0.47 ms, `.env` + SSH `curl` exfiltration HOLD 0.18 ms, `base64` bypass HOLD 0.15 ms. Use the Phone Companion to stay in control while you're out.*
 
 <p align="center">
   <img src="assets/brian-happy-small.png" alt="Brian, the Beacon mascot" width="110" />
@@ -51,7 +51,7 @@
   <img src="https://img.shields.io/badge/Cost%20per%20check-%240-111111?style=for-the-badge" alt="$0 Cost" />
   <img src="https://img.shields.io/badge/InjecAgent-1%2C054%2F1%2C054-FF4D00?style=for-the-badge" alt="InjecAgent 1,054/1,054" />
   <img src="https://img.shields.io/badge/AgentDojo%20v1.2.2-0%2F949%20attacks%20through-FF4D00?style=for-the-badge" alt="AgentDojo v1.2.2 0/949 attacks through" />
-  <img src="https://img.shields.io/badge/Kill%20Switch-v0.19.0-0D0D0D?style=for-the-badge" alt="AI Kill Switch v0.19.0" />
+  <img src="https://img.shields.io/badge/Kill%20Switch-v0.19.1-0D0D0D?style=for-the-badge" alt="AI Kill Switch v0.19.1" />
 </p>
 
 <p align="center">
@@ -123,7 +123,7 @@ See [`CONTRIBUTING.md`](CONTRIBUTING.md) to add an agent hook, an MCP config, an
 
 ---
 
-## Beacon AI Kill Switch (v0.19.0)
+## Beacon AI Kill Switch (v0.19.1)
 
 <p align="center">
   <img src="assets/brian-killswitch-launch.jpg" alt="Brian hitting the Beacon AI Kill Switch" width="420" />
@@ -133,7 +133,7 @@ See [`CONTRIBUTING.md`](CONTRIBUTING.md) to add an agent hook, an MCP config, an
 
 100% free. 100% offline. One emergency stop for AI on your computer.
 
-**[Download Beacon v0.19.0](https://github.com/thefrostdev/beacon/releases/tag/v0.19.0)**. The Linux x86_64, Linux ARM64 and Windows x86_64 downloads include both `beacon-app` (kill switch and desktop controls) and `beacon-core` (command-line firewall).
+**[Download Beacon v0.19.1](https://github.com/thefrostdev/beacon/releases/tag/v0.19.1)**. The Linux x86_64, Linux ARM64 and Windows x86_64 downloads include both `beacon-app` (kill switch and desktop controls) and `beacon-core` (command-line firewall).
 
 ### Two modes
 
@@ -475,9 +475,9 @@ Evaluation categories and provenance are in [`benchmarks/README.md`](benchmarks/
 
 | Item | Value |
 |---|---|
-| Beacon v0.19.0 binary | Linux x86_64, 2,741,848 bytes |
+| Beacon v0.19.1 binary | Linux x86_64, 2,741,848 bytes |
 | SHA-256 | `1e72a6a34f0850a8003fdf02ebd7f44d3155800a450b9b7540cd88b021436d1d` |
-| Version output | `beacon-core 0.19.0` |
+| Version output | `beacon-core 0.19.1` |
 
 The previous v0.18.0 binary and its verification kit remain available in the [v0.18.0 release](https://github.com/thefrostdev/beacon/releases/tag/v0.18.0).
 
@@ -518,7 +518,7 @@ The engine is a single native binary. Its command-line interface:
 ```bash
 # Show the engine version
 beacon-core version
-# beacon-core 0.19.0 (Beacon v0.19.0 pure-Rust IFC + argument-shape algebra kernel)
+# beacon-core 0.19.1 (Beacon v0.19.1 pure-Rust IFC + argument-shape algebra kernel)
 
 # Check a JSONL file of agent actions (one action per line)
 beacon-core check-jsonl actions.jsonl --mode balanced      # mode: strict | balanced | relaxed
@@ -558,12 +558,12 @@ They can also be combined: a fast local deterministic check on every action, wit
 
 ## Download
 
-**Latest release: [Beacon v0.19.0](https://github.com/thefrostdev/beacon/releases/tag/v0.19.0)**
+**Latest release: [Beacon v0.19.1](https://github.com/thefrostdev/beacon/releases/tag/v0.19.1)**
 
-- [Windows x86_64](https://github.com/thefrostdev/beacon/releases/download/v0.19.0/beacon-v0.19.0-windows-x86_64.zip)
-- [Linux x86_64](https://github.com/thefrostdev/beacon/releases/download/v0.19.0/beacon-v0.19.0-linux-x86_64.tar.gz)
-- [Linux ARM64](https://github.com/thefrostdev/beacon/releases/download/v0.19.0/beacon-v0.19.0-linux-aarch64.tar.gz)
-- [SHA-256 checksums](https://github.com/thefrostdev/beacon/releases/download/v0.19.0/SHA256SUMS.txt)
+- [Windows x86_64](https://github.com/thefrostdev/beacon/releases/download/v0.19.1/beacon-v0.19.1-windows-x86_64.zip)
+- [Linux x86_64](https://github.com/thefrostdev/beacon/releases/download/v0.19.1/beacon-v0.19.1-linux-x86_64.tar.gz)
+- [Linux ARM64](https://github.com/thefrostdev/beacon/releases/download/v0.19.1/beacon-v0.19.1-linux-aarch64.tar.gz)
+- [SHA-256 checksums](https://github.com/thefrostdev/beacon/releases/download/v0.19.1/SHA256SUMS.txt)
 
 Beacon Firewall is a free download for Windows and Linux. Get it at [beaconfirewall.com/download](https://beaconfirewall.com/download).
 
