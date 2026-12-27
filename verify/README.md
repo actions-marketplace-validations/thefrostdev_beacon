@@ -1,6 +1,6 @@
 # Beacon Firewall v0.18.0 verification kit
 
-This kit lets anyone recompute the published Beacon Firewall v0.18.0 benchmark numbers from scratch, without any Beacon source code. It contains the compiled Beacon v0.18.0 program, the frozen public test sets with their labels, the scoring script, and the reference results.
+This kit lets anyone recompute the published Beacon Firewall v0.18.0 benchmark numbers from scratch. It contains the compiled Beacon v0.18.0 program, the frozen public test sets with their labels, the scoring script, and the reference results.
 
 ## Run it
 
@@ -52,4 +52,4 @@ The kit ships the binary in bin/. If it is missing, the script tries to download
 
 ## Licence
 
-Beacon Firewall is free to use. The test sets come from the public AgentDojo, MCPTox and Agent Security Bench projects and keep their own licences.
+Beacon Firewall is open source under the AGPL-3.0 licence. The full Rust engine and desktop app source are in this repository at [github.com/thefrostdev/beacon](https://github.com/thefrostdev/beacon), so you can also build the current version from source. The wrapper scripts and templates in [`integrations/`](../integrations/) and [`test-kit/`](../test-kit/) are separately licensed under the MIT License, and commercial licences are described in [LICENSE-COMMERCIAL.md](../LICENSE-COMMERCIAL.md). The test sets come from the public AgentDojo, MCPTox and Agent Security Bench projects and keep their own licences.

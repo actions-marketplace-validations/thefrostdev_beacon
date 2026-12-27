@@ -19,4 +19,4 @@ Please **do not** open a public issue, pull request or discussion for security r
 
 ## Scope
 
-This repository contains documentation, demo assets and benchmark summaries for Beacon Firewall. The Beacon Firewall engine itself is a free download at [beaconfirewall.com/download](https://beaconfirewall.com/download).
+This repository contains the full Beacon Firewall Rust engine and desktop app, which are open source under the AGPL-3.0 licence (see [LICENSE](LICENSE)), along with documentation, demo assets and benchmark summaries. The wrapper scripts and templates in [`integrations/`](integrations/) and [`test-kit/`](test-kit/) are separately licensed under the MIT License. Companies and teams that need a commercial licence can see [LICENSE-COMMERCIAL.md](LICENSE-COMMERCIAL.md). Ready-made builds are available on the [releases page](https://github.com/thefrostdev/beacon/releases/latest) and at [beaconfirewall.com/download](https://beaconfirewall.com/download).

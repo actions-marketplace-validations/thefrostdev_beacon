@@ -5,7 +5,7 @@ title: "[Integration]: "
 labels: ["enhancement", "help wanted"]
 ---
 
-Thanks for helping bring Beacon Firewall to more agents. The open integration templates live in [`integrations/`](../../tree/main/integrations/) under the MIT License.
+Thanks for helping bring Beacon Firewall to more agents. The open integration templates live in [`integrations/`](https://github.com/thefrostdev/beacon/tree/main/integrations) under the MIT License.
 
 **Which agent or MCP client?**
 

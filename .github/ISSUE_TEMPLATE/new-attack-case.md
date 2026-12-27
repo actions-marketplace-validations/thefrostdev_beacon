@@ -5,7 +5,7 @@ title: "[Test case]: "
 labels: ["help wanted"]
 ---
 
-Thanks for helping make the Beacon test kit stronger. New cases go in [`test-kit/cases.json`](../../blob/main/test-kit/cases.json).
+Thanks for helping make the Beacon test kit stronger. New cases go in [`test-kit/cases.json`](https://github.com/thefrostdev/beacon/blob/main/test-kit/cases.json).
 
 **What does the case show?**
 
@@ -26,6 +26,6 @@ Thanks for helping make the Beacon test kit stronger. New cases go in [`test-kit
 
 <!-- Run: cd test-kit && ./run-tests.sh --binary /path/to/beacon-core -->
 
-Each case needs `id`, `title`, `expect`, `score_step` and `events`. See the "Add a case" section in [`test-kit/README.md`](../../blob/main/test-kit/README.md).
+Each case needs `id`, `title`, `expect`, `score_step` and `events`. See the "Add a case" section in [`test-kit/README.md`](https://github.com/thefrostdev/beacon/blob/main/test-kit/README.md).
 
 Nothing in a case is executed. The commands are text inside JSON events. Please use safe synthetic data only, with no real secrets, credentials or personal data.

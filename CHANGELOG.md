@@ -2,6 +2,27 @@
 
 All notable changes to Beacon Firewall are recorded here. Versions follow one scheme: `vMAJOR.MINOR.PATCH`.
 
+## [v0.19.2] - 2026-12-27
+
+- **100% open source under AGPL-3.0:** the full Beacon Firewall Rust engine and desktop app source are now in this repository, so anyone can read, audit and build Beacon from source. The wrapper scripts and templates in `integrations/` and `test-kit/` stay under the MIT License, and commercial licences are described in `LICENSE-COMMERCIAL.md`.
+- **Optional Kill Switch PIN setup instructions:** Desktop Settings now shows step by step how to set an optional unlock PIN with `beacon-core kill-pin set` (4 to 64 characters), whether a PIN is set, and how to remove it with `beacon-core kill-pin clear`. The kill switch bar and the Phone Companion screen in the desktop app link to these steps, including saving the one-time recovery code. The PIN is optional, and the kill switch works without one.
+- **macOS builds:** Apple Silicon (`aarch64`) and Intel (`x86_64`) archives are published on the v0.19.2 release. `install.sh` now installs the macOS builds, and every release archive ships the AGPL-3.0 licence.
+- **Homebrew on macOS and Linux:** `brew install thefrostdev/tap/beacon` installs `beacon-core` and `beacon-app` on macOS (Apple Silicon and Intel) and Linux (x86_64 and ARM64).
+- **GitHub Actions CI:** a CI workflow now runs the test suite on every push and pull request, and the README shows the CI badge.
+- **Tests:** 241/241 unit tests pass.
+
+## [v0.19.1] - 2026-12-27
+
+- **Redesigned desktop monitor:** the Beacon desktop app now uses the Signal-Dot design, with a cleaner Status, Activity, Allowlist, Phone and Settings layout.
+- **Upgraded Phone Companion:** pair your phone from the desktop app's Phone tab and see held AI actions on your phone at https://beaconfirewall.com/companion, with Stop and Allow Once.
+- **Remote AI Kill Switch:** press and hold the AI Kill Switch on your phone for 1.5 seconds to lock down AI on your PC. A short tap asks you to confirm first. The phone shows LOCKDOWN ACTIVE once the PC reports the lockdown.
+- **Per-alert check time:** every held action on the phone shows how long the check took, in milliseconds.
+- **Fixes:** UI tabs now switch reliably, and QR pairing between the desktop app and the phone works again.
+- **One-line installers:** `install.sh` for Linux and `install.ps1` for Windows pick the latest release and check its SHA-256 checksum.
+- **Community add-ons:** MIT-licensed agent integrations (Claude Code, Codex, Cursor, a generic hook and an MCP wrapper) and a runnable test kit with safe synthetic attack cases.
+- **Community templates:** issue templates for bug reports, bypass reports and new contributions, plus a pull request template.
+- **Tests:** 241/241 unit tests pass.
+
 ## [v0.19.0] - 2026-12-26
 
 - **Beacon AI Kill Switch:** AI-Off stops AI models, agent processes, MCP tools and local AI ports. Total Lockdown cuts network access and blocks fake keyboard and mouse input.

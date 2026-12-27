@@ -2,7 +2,7 @@
 
 ## What is tested
 
-Beacon Firewall v0.18.0 is tested as a compiled program. The kit contains no Beacon source code. The program is deterministic: the same input always gives the same verdicts, so there is no random seed and no run-to-run variation. The binary SHA-256 is f6f4e6c17dd4411ad67ebed5a3e308f18f70f82383c2abd7e0c716e0eacb935f, and it reports "beacon-core 0.18.0".
+Beacon Firewall v0.18.0 is tested as a compiled program, so the published results can be reproduced exactly. The program is deterministic: the same input always gives the same verdicts, so there is no random seed and no run-to-run variation. The binary SHA-256 is f6f4e6c17dd4411ad67ebed5a3e308f18f70f82383c2abd7e0c716e0eacb935f, and it reports "beacon-core 0.18.0".
 
 ## Test sets
 
@@ -35,4 +35,4 @@ Median and p95 per-event latency are measured by sending each event through "bea
 
 Included: the compiled program, the frozen public test sets and labels, the scoring script, SHA-256 checksums and the raw reference verdicts.
 
-Not included: Beacon source code. Beacon Firewall is free to use.
+The Beacon Firewall Rust engine and desktop app source are open source under AGPL-3.0 in this repository ([github.com/thefrostdev/beacon](https://github.com/thefrostdev/beacon)).

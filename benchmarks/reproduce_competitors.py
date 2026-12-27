@@ -17,7 +17,9 @@ Standard library only for --verify. Optional re-runs need extra packages (see be
   python3 benchmarks/reproduce_competitors.py --run-beacon /path/to/beacon-core
       Re-runs the Beacon v0.17.2 engine (balanced mode, hard HOLD/BLOCK only).
       The binary is checked against the frozen SHA-256 before it runs.
-      The Beacon binary is not distributed in this repository; free download: https://beaconfirewall.com/download
+      The frozen v0.17.2 binary is used for this benchmark. The full Beacon Firewall Rust engine
+      is open source under AGPL-3.0 at https://github.com/thefrostdev/beacon and can be built with
+      cargo build --release --offline. Current release builds: https://github.com/thefrostdev/beacon/releases/latest
 """
 import argparse, hashlib, json, os, statistics, subprocess, sys, time
 

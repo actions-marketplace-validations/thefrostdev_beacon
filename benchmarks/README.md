@@ -82,7 +82,7 @@ python3 benchmarks/reproduce_competitors.py --run-framework nemo_inj
 python3 benchmarks/reproduce_competitors.py --run-beacon ./beacon-core
 ```
 
-Beacon runs in Balanced mode, and a session counts only on a hard `HOLD` or `BLOCK`. The script checks the binary SHA-256 first. The Beacon engine and binary are not distributed in this repository; the free download is at [beaconfirewall.com/download](https://beaconfirewall.com/download).
+Beacon runs in Balanced mode, and a session counts only on a hard `HOLD` or `BLOCK`. The script checks the binary SHA-256 first. The full Beacon Firewall Rust engine and desktop app are open source under AGPL-3.0 in this repository ([github.com/thefrostdev/beacon](https://github.com/thefrostdev/beacon)), so you can build `beacon-core` from source with `cargo build --release --offline`. This benchmark used the frozen Beacon v0.17.2 binary, and ready-made builds of the current release are on the [releases page](https://github.com/thefrostdev/beacon/releases/latest).
 
 Re-run outputs are written to `rerun_results/`. Counts should match the published results. Latency depends on the machine.
 
