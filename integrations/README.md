@@ -13,6 +13,7 @@ include the engine source.
 | [cursor](cursor/) | Cursor hooks |
 | [codex](codex/) | OpenAI Codex CLI hooks |
 | [mcp-wrapper](mcp-wrapper/) | A stdio MCP wrapper that checks `tools/call` with `beacon-core` |
+| [custom-agent-template](custom-agent-template/) | A runnable starter for wrapping your own agent, with optional custom rules |
 | [hooks](hooks/) | The shared hook scripts used by the agent setups |
 
 Each agent setup calls the same hook, which runs:

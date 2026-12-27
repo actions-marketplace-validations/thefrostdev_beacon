@@ -10,7 +10,7 @@ Needs Python 3.8 or newer, and a Beacon Firewall binary. No extra packages.
 
 ## Run it
 
-Download Beacon Firewall v0.19.0 from [beaconfirewall.com/download](https://beaconfirewall.com/download), then:
+Download Beacon Firewall v0.19.1 from [beaconfirewall.com/download](https://beaconfirewall.com/download), then:
 
 ```bash
 cd test-kit
@@ -47,6 +47,14 @@ the hidden instruction from the tool result. The later dangerous command is held
 ## Add a case
 
 Fork the repo, add an object to `cases` in `cases.json`, and open a pull request.
+
+Start with [custom-attack-template.json](custom-attack-template.json). Edit it and run it on its own from the repository root:
+
+```bash
+python3 test-kit/test_beacon.py --binary /path/to/beacon-core --cases test-kit/custom-attack-template.json
+```
+
+Then copy your case object into `cases.json`.
 
 Each case needs:
 

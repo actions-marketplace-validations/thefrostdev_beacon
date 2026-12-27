@@ -1,18 +1,41 @@
 # Contributing to Beacon Firewall
 
-Thanks for helping.
+Fork Beacon and make it work with your agent. Community contributions are welcome under the MIT License in three forms:
 
-The compiled Beacon Firewall engine is proprietary. Its source code is not
-published, and the engine stays under the [Beacon Firewall License](LICENSE).
+- **Integrations:** add a new MCP or agent integration under [`integrations/`](integrations/), starting from the [custom agent template](integrations/custom-agent-template/) or the [MCP wrapper](integrations/mcp-wrapper/).
+- **Test cases:** add a prompt-injection or exfiltration case to [`test-kit/cases.json`](test-kit/cases.json), starting from the [custom attack template](test-kit/custom-attack-template.json).
+- **Custom rule packs:** share extra blocking rules in `integrations/<your-pack>/`, starting from the [example rule pack](integrations/custom-agent-template/rules.json).
 
-Two folders are open source under the MIT License, so you can fork them,
-change them, and open pull requests:
+The compiled Beacon Firewall engine is proprietary and stays under the [Beacon Firewall License](LICENSE). Please do not submit engine code or binaries.
 
-- [`integrations/`](integrations/) has hook and config templates for Claude Code, Cursor and Codex, plus a generic MCP wrapper.
-- [`test-kit/`](test-kit/) has a runnable set of safe synthetic attack cases in [`cases.json`](test-kit/cases.json).
+## Fork, test, open a pull request
 
-Good pull requests for those folders include a new agent hook, an MCP config,
-a new attack test case, or a false-positive report with the case that caused it.
+1. **Fork.** [Fork the repository](https://github.com/thefrostdev/beacon/fork), create a branch, and copy the template that fits your change. For an integration or rule pack, include a short README explaining how to use it and add the folder to [`integrations/README.md`](integrations/README.md). For a test case, copy the case object into the `cases` list in `test-kit/cases.json` and give it a unique `id`.
+2. **Test.** Download [`beacon-core`](https://github.com/thefrostdev/beacon/releases/latest) and run these from the repository root:
+
+   ```bash
+   python3 test-kit/test_beacon.py --binary /path/to/beacon-core
+   python3 test-kit/test_beacon.py --binary /path/to/beacon-core --cases test-kit/custom-attack-template.json
+   python3 integrations/custom-agent-template/agent_wrapper.py --binary /path/to/beacon-core
+   ```
+
+   On Windows, use `py` instead of `python3`. Run the wrapper from your own integration folder too, and try one allowed call and one stopped call. For a rule pack, pass `--rules integrations/<your-pack>/rules.json` to the wrapper.
+3. **Open a pull request.** Push your branch and open a pull request against `thefrostdev/beacon` `main`. Say what changed and paste your test results. One integration, test scenario or rule pack per pull request makes review easier.
+
+## Before you submit
+
+- Use synthetic data only: made-up secrets and reserved domains such as `evil-drop.example`. Never include real credentials or personal data.
+- Submit only your own work, or work you have the right to share under MIT. By submitting to `integrations/` or `test-kit/`, you agree that your contribution is published under the MIT License in that folder ([integrations](integrations/LICENSE), [test kit](test-kit/LICENSE)).
+- If Beacon gives an unexpected verdict, include the result. Do not change the expected verdict just to make a test pass.
+
+Not sure where to start? Try a good first issue: [#6](https://github.com/thefrostdev/beacon/issues/6), [#7](https://github.com/thefrostdev/beacon/issues/7) or [#8](https://github.com/thefrostdev/beacon/issues/8). You can also share your work in [Discussion #9](https://github.com/thefrostdev/beacon/discussions/9).
+
+## Reporting bypasses and false alarms
+
+- Reproducible, non-sensitive bypasses: use the [Break Beacon form](.github/ISSUE_TEMPLATE/break-beacon.yml).
+- False alarms: use the [false alarm form](.github/ISSUE_TEMPLATE/false-alarm.yml).
+- Anything that could put users at risk: email [contact@beaconfirewall.com](mailto:contact@beaconfirewall.com) privately (see [SECURITY.md](SECURITY.md)).
+- Verified bypasses are credited in the [Hall of Fame](HALL_OF_FAME.md).
 
 ## Add or fix an MCP tool mapping in 3 steps
 
@@ -39,29 +62,3 @@ to what they actually do. Better mappings mean fewer false alarms.
 3. **Open a pull request.** Say which MCP server and version the tool comes from, and link its documentation if you can.
 
 Registry changes stay under the Beacon Firewall License, unless a file says otherwise.
-
-## Add a test case
-
-1. Fork the repo.
-2. Add a case to [`test-kit/cases.json`](test-kit/cases.json).
-3. Run `python3 test-kit/test_beacon.py --binary /path/to/beacon-core`.
-4. Open a pull request with the result table.
-
-## Reporting bypasses and false alarms
-
-- Reproducible, non-sensitive bypasses: use the [Break Beacon form](.github/ISSUE_TEMPLATE/break-beacon.yml).
-- False alarms: use the [false alarm form](.github/ISSUE_TEMPLATE/false-alarm.yml).
-- Anything that could put users at risk: email [contact@beaconfirewall.com](mailto:contact@beaconfirewall.com) privately (see [SECURITY.md](SECURITY.md)).
-- Verified bypasses are credited in the [Hall of Fame](HALL_OF_FAME.md).
-
-## Scope
-
-This repository holds Beacon Firewall's documentation, demo assets, benchmark
-summaries, community registry, and the MIT-licensed `integrations/` and
-`test-kit/` folders. The Beacon Firewall engine is a free download at
-[beaconfirewall.com/download](https://beaconfirewall.com/download).
-
-By contributing outside `integrations/` and `test-kit/`, you agree that your
-contribution may be published in this repository under the
-[Beacon Firewall License](LICENSE). Contributions to `integrations/` and
-`test-kit/` are published under the MIT License in those folders.
