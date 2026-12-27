@@ -4,6 +4,8 @@
 
 <p align="center">Quick install: <code>brew install thefrostdev/tap/beacon</code></p>
 
+<p align="center">Or with Docker: <code>docker run --rm ghcr.io/thefrostdev/beacon --help</code></p>
+
 <p align="center"><b>Beacon Firewall stops hijacked AI agents before they act.</b><br />
 100% offline. Pure Rust. No AI model. AGPL-3.0. Read the code, build it yourself.</p>
 
