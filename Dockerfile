@@ -1,6 +1,6 @@
 # Build Beacon Firewall from source. The engine has zero external crates,
 # so the build runs fully offline.
-FROM rust:1.85-slim AS builder
+FROM rust:1.100-slim-bookworm AS builder
 WORKDIR /src
 COPY Cargo.toml Cargo.lock ./
 COPY engine ./engine
