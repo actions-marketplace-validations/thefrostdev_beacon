@@ -25,6 +25,14 @@ Linux (x86_64 and ARM64):
 curl -fsSL https://raw.githubusercontent.com/thefrostdev/beacon/main/install.sh | sh
 ```
 
+Linux Homebrew only (x86_64 and ARM64):
+
+```bash
+brew install thefrostdev/tap/beacon
+```
+
+The [Beacon Homebrew tap](https://github.com/thefrostdev/homebrew-tap) supports Linux only, not macOS. It installs `beacon-core` and `beacon-app`.
+
 Windows PowerShell (x86_64):
 
 ```powershell
