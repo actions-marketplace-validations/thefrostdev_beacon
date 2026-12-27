@@ -3,9 +3,10 @@
 These folders are open-source community integrations for Beacon Firewall.
 They are licensed under the MIT License in [LICENSE](LICENSE).
 
-The compiled Beacon Firewall engine is separate. It is free to download, and
-it stays under the [Beacon Firewall License](../LICENSE). These scripts do not
-include the engine source.
+Beacon Firewall is 100% open source under the [AGPL-3.0 licence](../LICENSE).
+The wrapper scripts and templates in `integrations/` and `test-kit/` are licensed
+under the MIT License, and commercial licences are available in
+[LICENSE-COMMERCIAL.md](../LICENSE-COMMERCIAL.md).
 
 | Folder | What it sets up |
 |---|---|

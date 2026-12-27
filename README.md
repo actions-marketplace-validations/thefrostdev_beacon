@@ -1,4 +1,8 @@
-<h1 align="center">Open-Source AI Kill Switch with Mobile Companion</h1>
+<h1 align="center">Beacon: Open-Source AI Agent Firewall &amp; Kill Switch</h1>
+
+<p align="center"><b>Works with:</b> Claude Code · Cursor · Codex · OpenClaw · MCP · macOS · Linux · Windows</p>
+
+<p align="center">Quick install: <code>brew install thefrostdev/tap/beacon</code></p>
 
 <p align="center"><b>Beacon Firewall stops hijacked AI agents before they act.</b><br />
 100% offline. Pure Rust. No AI model. AGPL-3.0. Read the code, build it yourself.</p>
