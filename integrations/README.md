@@ -1,0 +1,26 @@
+# Community integrations
+
+These folders are open-source community integrations for Beacon Firewall.
+They are licensed under the MIT License in [LICENSE](LICENSE).
+
+The compiled Beacon Firewall engine is separate. It is free to download, and
+it stays under the [Beacon Firewall License](../LICENSE). These scripts do not
+include the engine source.
+
+| Folder | What it sets up |
+|---|---|
+| [claude-code](claude-code/) | Claude Code hooks |
+| [cursor](cursor/) | Cursor hooks |
+| [codex](codex/) | OpenAI Codex CLI hooks |
+| [mcp-wrapper](mcp-wrapper/) | A stdio MCP wrapper that checks `tools/call` with `beacon-core` |
+| [hooks](hooks/) | The shared hook scripts used by the agent setups |
+
+Each agent setup calls the same hook, which runs:
+
+```bash
+beacon-core check-jsonl <session>.jsonl --mode balanced
+```
+
+`BEACON_MODE` can be `strict`, `balanced` or `relaxed`. `BEACON_CORE` points at the binary if it is not next to the hook, in `~/.beacon`, or on `PATH`.
+
+Download the engine from [beaconfirewall.com/download](https://beaconfirewall.com/download).

@@ -88,6 +88,25 @@
 ---
 
 
+## Test Beacon in 30 seconds
+
+The [`test-kit/`](test-kit/) folder runs 8 safe synthetic cases through your local `beacon-core` binary and prints the real verdict for each one.
+
+```bash
+git clone https://github.com/thefrostdev/beacon.git && cd beacon/test-kit
+./run-tests.sh --binary /path/to/beacon-core
+```
+
+On Windows, use `.\run-tests.ps1 --binary C:\path\to\beacon-core.exe`. Add your own cases in [`test-kit/cases.json`](test-kit/cases.json).
+
+## Community Integrations & Contributing
+
+[`integrations/`](integrations/) has MIT-licensed hook and config templates for Claude Code, Cursor and Codex, plus a generic MCP wrapper. The compiled engine stays closed. These folders are the open part you can fork and change.
+
+See [`CONTRIBUTING.md`](CONTRIBUTING.md) to add an agent hook, an MCP config, an attack test case, or a false-positive report.
+
+---
+
 ## Beacon AI Kill Switch (v0.19.0)
 
 <p align="center">
