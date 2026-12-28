@@ -1,0 +1,79 @@
+name: Publish npm package
+
+# Publishes packages/npm to npm with provenance.
+#
+# Runs when a version tag (vX.Y.Z) is pushed, or by hand from the Actions tab.
+# It does nothing until npm trusts this workflow: on npmjs.com open the
+# beacon-firewall package settings, add a GitHub Actions trusted publisher
+# (user thefrostdev, repository beacon, workflow npm-publish.yml), and allow
+# npm publish. No npm token is stored in this repository.
+#
+# If beacon-firewall@<version> is already on npm, the job stops cleanly.
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: npm-publish-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publish beacon-firewall to npm
+    if: github.repository == 'thefrostdev/beacon'
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          registry-url: https://registry.npmjs.org
+
+      - name: Use an npm version that supports trusted publishing
+        run: |
+          npm install --global npm@11.5.1
+          npm --version
+
+      - name: Check the package version matches the tag
+        working-directory: packages/npm
+        run: |
+          VERSION="$(node -p "require('./package.json').version")"
+          echo "packages/npm version: $VERSION"
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then
+            TAG="${GITHUB_REF_NAME#v}"
+            if [ "$VERSION" != "$TAG" ]; then
+              echo "Tag $GITHUB_REF_NAME does not match packages/npm version $VERSION"
+              exit 1
+            fi
+          fi
+
+      - name: Test the npm package
+        working-directory: packages/npm
+        run: |
+          npm test
+          npm pack --dry-run
+
+      - name: Publish with provenance
+        working-directory: packages/npm
+        run: |
+          VERSION="$(node -p "require('./package.json').version")"
+          if npm view "beacon-firewall@$VERSION" version >/dev/null 2>&1; then
+            echo "beacon-firewall@$VERSION is already on npm, nothing to publish"
+            exit 0
+          fi
+          npm publish --provenance --access public
