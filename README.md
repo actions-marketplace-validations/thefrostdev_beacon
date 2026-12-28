@@ -1,8 +1,6 @@
-<h1 align="center">Beacon: Independent Enforcement Layer for Autonomous AI</h1>
-
-<p align="center"><b>100% offline AI agent firewall in pure Rust. Zero external crates. AGPL-3.0.</b><br />
-<b>0/949 attacks through on GPT-4o AgentDojo (self-tested).</b> Top 3 of 34 on AgentDojo (self-tested).<br />
-<b>Phone Companion kill switch:</b> stop a held action or lock down AI from your phone.</p>
+<p align="center"><b>Beacon is an independent offline runtime security layer for autonomous AI: an AI with real-world access cannot be trusted to police or disable its own guard.</b><br />
+<b>Pure Rust. Zero external crates. AGPL-3.0.</b> Deterministic checks and self-protection.<br />
+<b>0/949 attacks through on GPT-4o AgentDojo (self-tested).</b> Top 3 of 34 on AgentDojo (self-tested). <b>Phone Companion kill switch:</b> stop a held action or lock down AI from your phone.</p>
 
 <p align="center">
   <img src="assets/beacon-demo.gif" alt="Beacon Firewall demo: an AI agent tries to steal SSH keys, Beacon holds the upload in 0.3 ms, then the open-source end card: pure Rust, zero crates, AGPL-3.0" width="720" />
