@@ -1,7 +1,7 @@
 {
   "name": "beacon-firewall",
-  "version": "0.19.2",
-  "description": "Zero-dependency CLI that installs and runs the offline Beacon Firewall engine for MCP, Claude Code, Cursor, and Codex",
+  "version": "0.20.0",
+  "description": "Independent offline runtime security layer for autonomous AI agents. Installs and runs the Beacon Firewall engine for Claude Code, MCP, Cursor, and Codex",
   "license": "MIT",
   "author": "Beacon Firewall <contact@beaconfirewall.com>",
   "homepage": "https://beaconfirewall.com",
@@ -16,11 +16,19 @@
   "keywords": [
     "beacon",
     "firewall",
-    "mcp",
     "claude-code",
+    "mcp",
+    "ai-agent",
+    "autonomous-agents",
+    "prompt-injection",
+    "ai-security",
+    "kill-switch",
+    "guardrails",
+    "agent-security",
+    "rust",
+    "offline",
     "cursor",
     "codex",
-    "offline",
     "security"
   ],
   "bin": {

@@ -1,12 +1,12 @@
 # beacon-firewall
 
-Zero-dependency Node.js CLI for [Beacon Firewall](https://github.com/thefrostdev/beacon). Run it with:
+Zero-dependency Node.js CLI for [Beacon Firewall](https://github.com/thefrostdev/beacon), version 0.20.0. Beacon Firewall is an independent offline runtime security layer for autonomous AI agents. Run it with:
 
 ```bash
 npx beacon-firewall
 ```
 
-Beacon Firewall is an offline, deterministic firewall for AI agent tool calls. This package finds a local `beacon-core` binary, or downloads the matching official GitHub Release asset and checks it against `SHA256SUMS.txt`. After that, every check stays on this machine.
+It sits between an AI agent and its tools and checks every action before it runs, with deterministic offline checks. This package finds a local `beacon-core` binary, or downloads the matching official GitHub Release asset and checks it against `SHA256SUMS.txt`. After that, every check stays on this machine.
 
 The wrapper is MIT licensed. The engine it runs is AGPL-3.0.
 

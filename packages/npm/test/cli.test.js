@@ -48,7 +48,7 @@ describe("beacon-firewall CLI", () => {
   it("prints the wrapper version", () => {
     const result = runCli(["version"], { BEACON_CORE: "", PATH: "", BEACON_SKIP_DOWNLOAD: "1" });
     assert.equal(result.status, 0);
-    assert.match(result.stdout, /beacon-firewall 0\.19\.2/);
+    assert.match(result.stdout, /beacon-firewall 0\.20\.0/);
   });
 
   it("rejects an unknown command", () => {
