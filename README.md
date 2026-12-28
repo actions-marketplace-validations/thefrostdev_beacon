@@ -22,6 +22,8 @@ Also works with OpenClaw · macOS · Linux · Windows</p>
 
 <p align="center">Or with Docker: <code>docker run --rm ghcr.io/thefrostdev/beacon --help</code></p>
 
+<p align="center">Or with npm: <code>npx beacon-firewall</code></p>
+
 <p align="center"><b>Try Beacon against real attacks locally:</b> <a href="#try-beacon-locally-against-real-attacks"><code>./playground/run.sh --auto</code></a></p>
 
 <p align="center"><b>Self-tested Top 3 on AgentDojo: 3rd of 34 public entries.</b> 0/949 attacks through.<br />
@@ -208,6 +210,19 @@ Copy that folder to `integrations/my-agent/`, edit `translate()` so your agent's
 To share the work: add the folder to [`integrations/README.md`](integrations/README.md), keep a short README in the new folder, and open a pull request. Full steps are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Install in 10 seconds
+
+**npm (Node.js 18 or newer, any platform):**
+
+```bash
+npx beacon-firewall
+```
+
+Or install it globally with `npm i -g beacon-firewall`. The [beacon-firewall npm package](https://www.npmjs.com/package/beacon-firewall) runs the same engine and can set up the Claude Code, Cursor and Codex hooks:
+
+```bash
+npx beacon-firewall install
+npx beacon-firewall setup claude-code /path/to/your/project
+```
 
 **macOS and Linux (Homebrew):**
 
