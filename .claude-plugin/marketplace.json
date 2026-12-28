@@ -1,0 +1,25 @@
+{
+  "name": "beacon",
+  "description": "Beacon Firewall plugins for Claude Code. Offline checks on agent tool calls.",
+  "owner": {
+    "name": "Beacon Firewall",
+    "email": "contact@beaconfirewall.com",
+    "url": "https://beaconfirewall.com"
+  },
+  "plugins": [
+    {
+      "name": "beacon-firewall",
+      "source": "./integrations/claude-code",
+      "description": "Offline AI agent firewall hooks for Claude Code. Checks each tool call with the local beacon-core binary and holds secret reads, exfiltration, and destructive commands.",
+      "category": "security",
+      "tags": [
+        "beacon",
+        "firewall",
+        "security",
+        "prompt-injection",
+        "mcp",
+        "hooks"
+      ]
+    }
+  ]
+}
